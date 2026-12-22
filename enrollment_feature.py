@@ -1,3 +1,5 @@
+students = []
+
 def add_student(students):
     student_id = input("Enter Student ID: ").strip().upper()
     if not student_id:
@@ -21,3 +23,13 @@ def add_student(students):
         "subjects": [],
     })
     print("Student added successfully!")
+
+while True:
+    choice = input("1-Add student  0-Exit: ").strip()
+
+    if choice == "1":
+        add_student(students)
+    elif choice == "0":
+        break
+    else:
+        print("Invalid choice")
