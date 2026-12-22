@@ -24,11 +24,25 @@ def add_student(students):
     })
     print("Student added successfully!")
 
+def view_students(students):
+    if not students:
+        print("No students registered.")
+        return
+
+    for student in students:
+        print("----------------------")
+        print("ID:", student["id"])
+        print("Name:", student["name"])
+        print("Course:", student["course"])
+        print("Year Level:", student["year_level"])
+
 while True:
-    choice = input("1-Add student  0-Exit: ").strip()
+    choice = input("1-Add student  2-View students  0-Exit: ").strip()
 
     if choice == "1":
         add_student(students)
+    elif choice == "2":
+        view_students(students)
     elif choice == "0":
         break
     else:
