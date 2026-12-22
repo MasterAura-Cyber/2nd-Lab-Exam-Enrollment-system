@@ -93,8 +93,26 @@ def search_student(students):
     if not found:
         print("Student not found.")
 
+def view_subjects(students):
+    student_id = input("Enter Student ID: ").strip().upper()
+
+    for student in students:
+        if student["id"] == student_id:
+            if not student["subjects"]:
+                print("No subjects enrolled.")
+
+            total = 0
+            for subject in student["subjects"]:
+                print(subject["code"], "-", subject["units"], "units")
+                total += subject["units"]
+
+            print("Total units:", total)
+            return
+
+    print("Student not found.")
+
 while True:
-    choice = input("1-Add  2-View  3-Enroll  4-Drop  5-Search  0-Exit: ").strip()
+    choice = input("1-Add  2-View  3-Enroll  4-Drop  5-Search  6-Subjects  0-Exit: ").strip()
 
     if choice == "1":
         add_student(students)
@@ -106,6 +124,8 @@ while True:
         drop_subject(students)
     elif choice == "5":
         search_student(students)
+    elif choice == "6":
+        view_subjects(students)
     elif choice == "0":
         break
     else:
