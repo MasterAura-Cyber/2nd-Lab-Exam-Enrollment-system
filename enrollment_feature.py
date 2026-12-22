@@ -36,13 +36,38 @@ def view_students(students):
         print("Course:", student["course"])
         print("Year Level:", student["year_level"])
 
+def enroll_student(students):
+    student_id = input("Enter Student ID: ").strip().upper()
+
+    for student in students:
+        if student["id"] == student_id:
+            code = input("Enter Subject Code: ").strip().upper()
+            units = input("Enter Units: ").strip()
+
+            if not code or not units.isdigit() or int(units) == 0:
+                print("Invalid subject details")
+                return
+
+            for subject in student["subjects"]:
+                if subject["code"] == code:
+                    print("Already enrolled in that subject")
+                    return
+
+            student["subjects"].append({"code": code, "units": int(units)})
+            print("Enrolled successfully!")
+            return
+
+    print("Student not found.")
+
 while True:
-    choice = input("1-Add student  2-View students  0-Exit: ").strip()
+    choice = input("1-Add  2-View  3-Enroll  0-Exit: ").strip()
 
     if choice == "1":
         add_student(students)
     elif choice == "2":
         view_students(students)
+    elif choice == "3":
+        enroll_student(students)
     elif choice == "0":
         break
     else:
