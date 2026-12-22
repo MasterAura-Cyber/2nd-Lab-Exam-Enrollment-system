@@ -59,8 +59,26 @@ def enroll_student(students):
 
     print("Student not found.")
 
+def drop_subject(students):
+    student_id = input("Enter Student ID: ").strip().upper()
+
+    for student in students:
+        if student["id"] == student_id:
+            code = input("Enter Subject Code to drop: ").strip().upper()
+
+            for subject in student["subjects"]:
+                if subject["code"] == code:
+                    student["subjects"].remove(subject)
+                    print("Subject dropped successfully!")
+                    return
+
+            print("Not enrolled in that subject")
+            return
+
+    print("Student not found.")
+
 while True:
-    choice = input("1-Add  2-View  3-Enroll  0-Exit: ").strip()
+    choice = input("1-Add  2-View  3-Enroll  4-Drop  0-Exit: ").strip()
 
     if choice == "1":
         add_student(students)
@@ -68,6 +86,8 @@ while True:
         view_students(students)
     elif choice == "3":
         enroll_student(students)
+    elif choice == "4":
+        drop_subject(students)
     elif choice == "0":
         break
     else:
