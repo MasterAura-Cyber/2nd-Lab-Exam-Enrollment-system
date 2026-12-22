@@ -77,8 +77,24 @@ def drop_subject(students):
 
     print("Student not found.")
 
+def search_student(students):
+    keyword = input("Enter Student ID or Name: ").strip().lower()
+    found = False
+
+    for student in students:
+        if student["id"].lower() == keyword or student["name"].lower() == keyword:
+            print("----------------------")
+            print("ID:", student["id"])
+            print("Name:", student["name"])
+            print("Course:", student["course"])
+            print("Year Level:", student["year_level"])
+            found = True
+
+    if not found:
+        print("Student not found.")
+
 while True:
-    choice = input("1-Add  2-View  3-Enroll  4-Drop  0-Exit: ").strip()
+    choice = input("1-Add  2-View  3-Enroll  4-Drop  5-Search  0-Exit: ").strip()
 
     if choice == "1":
         add_student(students)
@@ -88,6 +104,8 @@ while True:
         enroll_student(students)
     elif choice == "4":
         drop_subject(students)
+    elif choice == "5":
+        search_student(students)
     elif choice == "0":
         break
     else:
